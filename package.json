@@ -2,10 +2,12 @@
 	"name": "jamdoc",
 	"version": "1.0.0",
 	"license": "MIT",
-	"bin": "dist/cli.js",
+	"bin": {
+		"jamdoc": "dist/cli.js"
+	},
 	"type": "module",
 	"engines": {
-		"node": ">=16"
+		"node": ">=18"
 	},
 	"scripts": {
 		"build": "tsc",
