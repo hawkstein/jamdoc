@@ -10,20 +10,22 @@ const cli = meow(
 	  $ jamdoc
 
 	Options
-		--name  Your name
+	  --output, -o  Output file path (default: ./game-design-doc.md)
 
 	Examples
-	  $ jamdoc --name=Jane
-	  Hello, Jane
+	  $ jamdoc
+	  $ jamdoc -o my-game.md
 `,
 	{
 		importMeta: import.meta,
 		flags: {
-			name: {
+			output: {
 				type: 'string',
+				shortFlag: 'o',
+				default: './game-design-doc.md',
 			},
 		},
 	},
 );
 
-render(<App name={cli.flags.name} />);
+render(<App outputPath={cli.flags.output} />);
